@@ -46,8 +46,8 @@ Source: "SFPRODISPLAYMEDIUM.OTF"; DestDir: "{app}"; Flags: ignoreversion
 Source: "Fraunces_72pt_Soft-BoldItalic.ttf"; DestDir: "{app}"; Flags: ignoreversion
 Source: "mojangles.otf"; DestDir: "{app}"; Flags: ignoreversion
 Source: "assets\brush_green.png"; DestDir: "{app}\assets"; Flags: ignoreversion
-Source: "project\assets\luts\*"; DestDir: "{app}\project\assets\luts"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "project\assets\transition_landscape.mov"; DestDir: "{app}\project\assets"; Flags: ignoreversion
+Source: "assets\luts\*"; DestDir: "{app}\assets\luts"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "assets\transition_landscape.mov"; DestDir: "{app}\assets"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"

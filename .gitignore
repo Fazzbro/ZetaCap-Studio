@@ -78,7 +78,7 @@ mcp_sync.json
 *.log
 
 # graft's local graph cache — regenerable, not committed
-graft/
+/graft/
 .hyperframes/
 **/artifacts/
 

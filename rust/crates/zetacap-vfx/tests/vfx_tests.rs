@@ -30,7 +30,7 @@ fn test_config(temp_dir: &Path) -> AppConfig {
         output_dir: temp_dir.join("outputs"),
         user_fonts_dir: temp_dir.join("user_fonts"),
         presets_dir: root.join("presets"),
-        transition_video_path: root.join("project/assets/transition_landscape.mov"),
+        transition_video_path: root.join("assets/transition_landscape.mov"),
         gemini_api_key: None,
     }
 }
