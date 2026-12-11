@@ -1,174 +1,119 @@
 <div align="center">
 
-# 🎬 ZetaCap Studio — Modern AI Captioning & VFX Suite
+# ZetaCap Studio 3.0 — Rust + Tauri v2 Edition
 
 ![ZetaCap Studio Social Preview](assets/social_preview.png)
 
-[![Platform](https://img.shields.io/badge/Platform-Windows%20x64-0078D6?style=for-the-badge&logo=windows&logoColor=white)](#)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![UI](https://img.shields.io/badge/GUI-PySide6%20Qt-41CD52?style=for-the-badge&logo=qt&logoColor=white)](https://wiki.qt.io/Qt_for_Python)
-[![Core](https://img.shields.io/badge/Core-Cython%20Native-FFD43B?style=for-the-badge&logo=cython&logoColor=black)](#)
-[![AI Engine](https://img.shields.io/badge/AI-Whisper%20%2B%20YuNet-FF6F00?style=for-the-badge&logo=openai&logoColor=white)](#)
-[![Donate](https://img.shields.io/badge/Support-PayPal%20%40zetabyteIN-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/zetabyteIN)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20x64-111215?style=for-the-badge&logo=windows&logoColor=white)](#)
+[![Rust](https://img.shields.io/badge/Core-Rust%20Workspace-111215?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![Tauri](https://img.shields.io/badge/Desktop-Tauri%20v2%20%2B%20React-111215?style=for-the-badge&logo=tauri&logoColor=white)](https://v2.tauri.app/)
+[![AI](https://img.shields.io/badge/ASR-Whisper%20%2B%20Gemini%201-111215?style=for-the-badge)](#)
+[![License](https://img.shields.io/badge/License-MIT-111215?style=for-the-badge)](LICENSE)
+[![Support](https://img.shields.io/badge/Support-PayPal%20%40zetabyteIN-111215?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/zetabyteIN)
 
-### *Production-Grade Kinetic Captions, 3D Typography, AI Face-Tracking, and FastMCP Automation*
+### *Native Rust 3D Kinetic Captions, Multilingual OpenType/FML Shaping, YuNet Planar Face Tracking, `/cinetic` Motion Overlays & MCP Automation*
 
 </div>
 
 ---
 
-## 🌟 Overview
+## Overview
 
-**ZetaCap Studio** is an autonomous desktop application for creators and video editors who want studio-quality, high-retention video captions inspired by top creators (Alex Hormozi, Iman Gadzhi, Ali Abdaal). Built natively in **Python 3.10** with **PySide6 (Qt)** and compiled through **Cython** for maximum rendering throughput.
-
-Unlike basic web subtitle generators, ZetaCap operates 100% locally on your machine—rendering dual-word kinetic animations, custom 3-stop RGB gradients, specular gloss sheen, 3D extruded block shadows, intelligent camera cadence, and solid `#00FF00` chroma key output for DaVinci Resolve, Premiere Pro, Final Cut, and CapCut.
+**ZetaCap Studio 3.0** is a native **Rust + Tauri v2 + React** desktop captioning and short-form video workstation built for creators and editors. Unlike browser subtitle tools, ZetaCap runs locally with a zero-copy RGBA pipeline (`zetacap-vfx` + `zetacap-media` + FFmpeg), rendering 3D extruded kinetic captions, trilinear `.cube` 3D LUT color grading, continuous YuNet face tracking with roll compensation, and timed Remotion `/cinetic` motion-graphic overlays.
 
 ---
 
-## ✨ Key Features
+## Key Capabilities
 
-### 🎨 1. Dual-Word Kinetic Typography & 3D VFX
-- **Kinetic Word Animations**: High-energy dual-word stacked animations synced to speech cadence.
-- **3-Stop Color Gradients**: Customizable Top, Middle, and Bottom RGB color stops for both Top and Bottom text lines.
-- **Specular Sheen & Gloss Controls**: Metallic and glass sheen slider (`0.0` to `2.5`) with scope selection (Top Word, Bottom Word, or Full Caption).
-- **3D Extrusion Shadows**: Directional extruded block shadow engine with independent X/Y offset controls and shadow depth scaling.
-- **Custom Fonts**: Pre-loaded with *Poppins Bold*, *Helvetica Bold*, *Helvetica Oblique*, *SF Pro Display*, *Fraunces*, or upload any custom `.ttf`/`.otf` file.
+### 1. 3D Kinetic Typography & Multilingual OpenType / FML Shaping (`zetacap-vfx`)
+- **Vector Rasterization & 3D Extrusion**: Parallel pixel shaders for 3-stop RGB gradients, specular metallic gloss (`0.0–2.5`), outer ambient glow, directional block shadows, and brush highlights via `tiny-skia`.
+- **Non-English & Indic Script Support (`rustybuzz`)**: Full OpenType `GSUB`/`GPOS` shaping for Unicode scripts (Malayalam, Hindi, Tamil, Arabic, CJK, etc.) with automatic per-run script fallback so mixed English + non-English lines stay crisp.
+- **FML / ML-TT Editor Font Transcoding**: Built-in `fml_malayalam` converter automatically transcodes Unicode Malayalam transcripts into legacy FML/ML-TT glyph slots for stylized editor fonts (e.g. `Malayalam-Editor-Artham.ttf`).
+- **Persistent Font Library**: Click **`+ Add Font`** in Typography to validate and install any `.ttf`, `.otf`, or `.ttc` font into `~/Documents/ZetaCap/Fonts`.
 
-### 🤖 2. Local AI Speech Transcription (OpenAI Whisper)
-- **Word-Level Millisecond Sync**: Powered by `whisper-timestamped` for zero-drift alignment.
-- **Interactive Word Editor**: Review and rectify words, fix phonetic misspellings, adjust proper nouns, or insert emojis before final export.
-- **Local Model Caching**: Automatically manages and caches models (`tiny`, `base`, `small`, `medium`) locally in `D:\ai_models\whisper`.
-- **Dynamic Chunking**: Configurable words-per-chunk, characters-per-line, and vertical distance scale sliders.
+### 2. Offline Whisper (Auto-Download) & BYOK Gemini Transcribe 1 (`zetacap-ai`)
+- **Local Whisper (Offline)**: Works out of the box with zero `D:` drive requirement (`~/.zetacap/ai_models/whisper` & `~/.zetacap/bin`). Automatically downloads `whisper-cli` + `ggml-{model}.bin` on demand or via **Download Local Whisper** in the **Media** tab.
+- **Gemini Transcribe 1 (BYOK · 93 Languages)**: Bring your own Google AI Studio API key (`v1beta/interactions` with native `word_info` timestamps and custom vocabulary biasing) for fast 93-language word-level sync—including Malayalam (`ml-IN`), Hindi, Tamil, and mixed speech.
+- **Word Matrix Editor**: Edit words, split/merge chunks, apply per-word font/color overrides, or search-and-replace with full undo/redo history.
 
-### 📸 3. Intelligent AI Face Tracking & Cinematic Auto-Zoom
-- **Dual Neural Face Detectors**: Primary OpenCV YuNet deep neural network (`face_detection_yunet_2023mar.onnx`) with Haar Cascade fallback.
-- **Quintic Smootherstep S-Curves**: Glides virtual camera anchors smoothly without jarring cuts or robotic pan snaps.
-- **Intelligent Cadence Timing**: Calibrated *Stay Wide (6.0s) ➔ Punch-In Close-Up (4.0s)* pacing to keep viewer retention high.
-- **Rock-Steady Anchor Locking**: Averages coordinates during zoom holds to eliminate face jitter and head drift.
+### 3. Continuous Dynamic Face Tracking & Auto-Zoom (`zetacap-ai` + `zetacap-media`)
+- **YuNet Neural Detection + Pure-Rust Fallback**: Uses `face_detection_yunet_2023mar.onnx` (`tract-onnx`) with 5-point eye-line (`38%`) and head-roll tilt extraction.
+- **4 Distinct Tracking Modes**:
+  - `Auto-Zoom to Fill Voids (Method B)`: DaVinci Resolve Planar-style 1:1 face lock + head-roll tilt compensation (up to ±4.0°), dynamically expanding zoom to eliminate edge voids.
+  - `Cinematic Fluid Gimbal (Pro Steadicam)`: Heavy Gaussian damping for silky camera stabilization.
+  - `Dynamic Punch & Reframe`: High-agility speaker lock-on with motion amplification.
+  - `Edge Clamping (Method A)`: Level horizon (`0.0°` roll) with strict boundary clamping.
+- **Live Preview**: Switching tracking modes updates framing directly on the Cinema Stage preview.
 
-### 🟩 4. Chroma Key Green Screen & Direct Burn Outputs
-- **`#00FF00` Green Screen**: Perfectly rendered chroma green background for drag-and-drop 1-click *Ultra Key / Chroma Key* in Adobe Premiere Pro, DaVinci Resolve, CapCut, or Final Cut Pro.
-- **Direct Video Hardsubs**: Burn captions and camera zoom framing directly into source MP4/MOV videos.
-- **Preserved Audio Timeline**: Exports lossless original audio tracks alongside video for instant timeline snapping.
+### 4. `/cinetic` Motion Graphics, Rotoscoping & Zero-Copy Export
+- **Timed Motion Overlays**: Bake `/cinetic` Remotion 4 transparent RGBA sequences (`editorial_lower_third`, `odometer_metric`, `ui_terminal_card`, `kinetic_callout`, `fluted_glass_card`).
+- **Prep & Silence Cut Studio**: Interactive clip trimming, split-at-playhead, waveform silence removal, and BGM mixing.
+- **Export Modes**: Direct Hardsub (`H.264 NVENC` / `libx264`), Transparent `ProRes 4444` MOV, or `#00FF00` Green Screen Chroma Matte.
 
-### 🎛️ 5. Preset Architecture (`.zeta` & `.json`)
-- Save, load, and share your complete visual styling across 30+ typography, shadow, VFX, and camera tracking parameters.
-- Multi-preset alternating pool: cycle between distinct visual looks across consecutive sentences.
-
-### 🔌 6. FastMCP Automation Protocol
-- Built-in Model Context Protocol server (`project/mcp_server.py`) allowing AI coding agents and external automation scripts to inspect, transcribe, rectify, and render videos programmatically via:
-  ```bash
-  python run.py --mcp
-  ```
+### 5. Native Rust MCP Server (`zetacap-mcp`)
+- Built-in Model Context Protocol server (`--mcp`) with 1-click **Register Claude MCP** inside the Studio footer so AI coding agents can transcribe, rectify, preview, and render videos headlessly.
 
 ---
 
-## 💖 Support the Creator
+## Architecture
 
-If ZetaCap Studio saves you hours of manual editing or powers your content workflow, consider supporting the ongoing development:
-
-[![Support via PayPal](https://img.shields.io/badge/Donate-PayPal%20%40zetabyteIN-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/zetabyteIN)
-
-- **PayPal Handle:** [@zetabyteIN](https://paypal.me/zetabyteIN)
-- **Direct Link:** [paypal.me/zetabyteIN](https://paypal.me/zetabyteIN)
-
-Your support helps maintain dependencies, build new animation engines, and keep the application actively updated!
+```text
+rust/
+├── crates/
+│   ├── zetacap-core/    # Config (~/.zetacap), presets (.zeta/.json), chunking, silence detection
+│   ├── zetacap-vfx/     # rustybuzz OpenType shaper, FML transcoder, tiny-skia 3D text & LUTs
+│   ├── zetacap-ai/      # Local Whisper auto-downloader, Gemini Transcribe 1, YuNet tracking
+│   ├── zetacap-media/   # FFmpeg decode/encode, affine zoom+roll warper, /cinetic overlay baker
+│   ├── zetacap-mcp/     # Native stdio MCP server (--mcp)
+│   └── zetacap-ui/      # Shared native services & egui harness
+studio-ui/
+├── src/                 # React + TypeScript + Tailwind v4 frontend
+└── src-tauri/           # Tauri v2 desktop binary (zetacap-studio-tauri.exe)
+cinetic-renderer/        # Remotion 4 transparent RGBA motion-graphic baker
+```
 
 ---
 
-## 🚀 Quickstart & Installation
+## Quickstart (Build from Source)
 
 ### Prerequisites
-- **Operating System**: Windows 10/11 (64-bit)
-- **Python**: 3.10.x recommended
-- **Hardware**: Dedicated GPU recommended for fastest Whisper and video compositing passes (NVIDIA CUDA or modern AMD/Intel).
-- **FFmpeg**: Installed and accessible in your system `PATH`.
+- **Windows 10/11 (64-bit)** (or macOS/Linux for core Rust crates)
+- **Rust toolchain** (`cargo` / `rustc` stable)
+- **Node.js 20+** & `npm`
+- **FFmpeg & FFprobe** available on `PATH`
 
-### 1. Clone the Repository
+### 1. Clone & Test Rust Workspace
 ```bash
 git clone https://github.com/Fazzbro/ZetaCap-Studio.git
-cd ZetaCap-Studio
+cd ZetaCap-Studio/rust
+cargo test --workspace
 ```
 
-### 2. Set Up Virtual Environment
+### 2. Build & Run Desktop App (Tauri v2)
 ```bash
-python -m venv .venv
-.venv\Scripts\activate
+cd ../studio-ui
+npm install
+npx tauri build --no-bundle
 ```
+The compiled executable is output to `rust/target/release/zetacap-studio-tauri.exe` (or run `npx tauri dev` for development).
 
-### 3. Install Dependencies
+### 3. Run Headless MCP Server
 ```bash
-pip install -r requirements.txt
-```
-
-### 4. Run the Studio
-```bash
-python run.py
-```
-
-Or run the headless MCP server for AI agent automation:
-```bash
-python run.py --mcp
+zetacap-studio-tauri.exe --mcp
 ```
 
 ---
 
-## 🛠️ Compiling Standalone Binaries (Developers)
+## Support the Creator
 
-To compile the Cython `.pyd` core extensions and package a standalone Windows executable (`dist/ZetaCap/ZetaCap.exe`):
+If ZetaCap Studio saves you hours of manual editing, consider supporting ongoing development:
 
-```bash
-# 1. Compile Cython extensions and build standalone PyInstaller bundle
-python build_manager.py
+[![Support via PayPal](https://img.shields.io/badge/Donate-PayPal%20%40zetabyteIN-111215?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/zetabyteIN)
 
-# 2. (Optional) Compile Inno Setup installer package
-# Ensure Inno Setup 6/7 (ISCC.exe) is installed
-& "ISCC.exe" installer.iss
-```
+- **PayPal:** [@zetabyteIN](https://paypal.me/zetabyteIN) (`paypal.me/zetabyteIN`)
 
 ---
 
-## 📁 Repository Structure
+## License
 
-```
-captions/
-├── project/
-│   ├── app.py                     # Main application entry point & setup
-│   ├── cython_imports.py          # PyInstaller Cython hook declarations
-│   ├── mcp_server.py              # FastMCP automation interface
-│   ├── core/
-│   │   ├── config.py              # Persistent user configuration & paths
-│   │   └── hardware_utils.py      # System hardware identification helpers
-│   ├── services/
-│   │   ├── backend_renderer.py    # Core compositing & text rendering engine
-│   │   ├── caption_service.py     # Whisper transcription & chunk parsing
-│   │   ├── color_grading.py       # 3D LUT color grading integration
-│   │   ├── preset_choreographer.py# .zeta & .json preset serialization
-│   │   ├── silence_service.py     # Audio silence detection & volume gating
-│   │   ├── text_effect.py         # Advanced typography effects
-│   │   └── video_service.py       # Video probe & format management
-│   ├── ui/
-│   │   ├── main_window.py         # Primary PySide6 Studio layout & dockables
-│   │   ├── settings_panel.py      # Tabbed typography & VFX controls
-│   │   ├── components.py          # Custom Qt color buttons, sliders, & tabs
-│   │   └── themes/                # Dark theme stylesheets (.qss)
-│   └── workers/
-│       ├── render_worker.py       # Background QThread rendering worker
-│       ├── transcription_worker.py# Background Whisper transcription thread
-│       └── face_detection_worker.py# Face tracking analysis worker
-├── presets/                       # Factory `.zeta` style bundles
-├── assets/                        # Social preview cards & UI assets
-├── banner/                        # Source HyperFrames composition for banners
-├── build_manager.py               # Cython compilation & PyInstaller build driver
-├── build_secure.py                # Cython build script
-├── ZetaCap.spec                   # PyInstaller specification file
-├── installer.iss                  # Inno Setup installer script
-└── run.py                         # Application bootstrapper
-```
-
----
-
-## 📄 License & Attribution
-
-- **License**: Released for creator empowerment and open development.
-- **Creator & Maintainer**: **@zetabyteIN** ([Support on PayPal](https://paypal.me/zetabyteIN))
+MIT License — see [LICENSE](LICENSE) for details.
