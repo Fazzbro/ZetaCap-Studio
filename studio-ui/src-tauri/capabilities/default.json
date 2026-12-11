@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.tauri.app/config/2/schema.json",
+  "identifier": "default",
+  "description": "Capability for ZetaCap Studio main window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "dialog:default",
+    "shell:default"
+  ]
+}

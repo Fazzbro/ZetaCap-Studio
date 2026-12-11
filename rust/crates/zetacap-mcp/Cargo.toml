@@ -1,0 +1,18 @@
+[package]
+name = "zetacap-mcp"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+zetacap-core = { workspace = true }
+zetacap-vfx = { workspace = true }
+zetacap-media = { workspace = true }
+zetacap-ai = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+regex = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

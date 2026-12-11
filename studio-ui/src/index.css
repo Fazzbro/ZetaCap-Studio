@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --canvas-chalk: #FBFBF9;
+    --surface-stone: #F2EFE9;
+    --surface-lavender: #F3F2FA;
+    --hardware-black: #0F0F0E;
+    --accent-champagne: #E5DFC5;
+    --ink-primary: #141413;
+    --ink-muted: #787670;
+    --hairline: #E5E4DF;
+    --hairline-soft: #EFECE6;
+  }
+
+  html,
+  body {
+    background-color: #FBFBF9;
+    color: #141413;
+    font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.03em;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Custom hairline scrollbars adhering to Werk minimalist aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8D5CD;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A8A59C;
+}
+
+/* Precision industrial range sliders */
+input[type="range"].werk-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: #E5E4DF;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].werk-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #141413;
+  border: 2px solid #FBFBF9;
+  box-shadow: 0 1px 3px rgba(20, 20, 19, 0.25);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+input[type="range"].werk-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}

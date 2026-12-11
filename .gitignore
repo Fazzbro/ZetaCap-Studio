@@ -81,3 +81,13 @@ mcp_sync.json
 graft/
 .hyperframes/
 **/artifacts/
+
+# Local npm/temp caches & Tauri build artifacts
+.npm-cache/
+.tmp/
+studio-ui/node_modules/
+studio-ui/dist/
+studio-ui/src-tauri/target/
+rust/target/
+cinetic-renderer/node_modules/
+cinetic-renderer/.remotion-bundle/

@@ -1,0 +1,27 @@
+[package]
+name = "zetacap-ui"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "zetacap"
+path = "src/main.rs"
+
+[dependencies]
+zetacap-core = { workspace = true }
+zetacap-vfx = { workspace = true }
+zetacap-media = { workspace = true }
+zetacap-ai = { workspace = true }
+zetacap-mcp = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+image = { workspace = true }
+dirs = { workspace = true }
+tempfile = { workspace = true }
+uuid = { workspace = true }
+
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "clipboard", "accesskit", "wayland", "x11"] }
+egui = "0.37"
+egui_extras = { version = "0.37", features = ["image"] }
+rfd = "0.18"

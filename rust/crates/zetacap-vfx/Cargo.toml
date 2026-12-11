@@ -1,0 +1,17 @@
+[package]
+name = "zetacap-vfx"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+zetacap-core = { workspace = true }
+image = { workspace = true }
+rayon = { workspace = true }
+thiserror = { workspace = true }
+ab_glyph = "0.2"
+ttf-parser = "0.25"
+rustybuzz = "0.20"
+tiny-skia = { version = "0.12", default-features = false, features = ["std", "simd"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }

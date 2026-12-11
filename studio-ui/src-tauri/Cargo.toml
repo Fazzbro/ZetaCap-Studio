@@ -1,0 +1,29 @@
+[package]
+name = "zetacap-studio-tauri"
+version = "3.0.0"
+description = "ZetaCap Studio — Precision Caption & VFX Workbench"
+authors = ["ZetaCap"]
+edition = "2021"
+
+[lib]
+name = "zetacap_studio_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = "0.25"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+
+zetacap-core = { path = "../../rust/crates/zetacap-core" }
+zetacap-vfx = { path = "../../rust/crates/zetacap-vfx" }
+zetacap-media = { path = "../../rust/crates/zetacap-media" }
+zetacap-ai = { path = "../../rust/crates/zetacap-ai" }
+zetacap-mcp = { path = "../../rust/crates/zetacap-mcp" }

@@ -1,0 +1,15 @@
+[package]
+name = "zetacap-media"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+zetacap-core = { workspace = true }
+zetacap-vfx = { workspace = true }
+rayon = { workspace = true }
+image = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tempfile = { workspace = true }
+uuid = { workspace = true }

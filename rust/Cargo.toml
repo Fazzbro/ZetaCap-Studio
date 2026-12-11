@@ -1,0 +1,34 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/zetacap-core",
+    "crates/zetacap-vfx",
+    "crates/zetacap-media",
+    "crates/zetacap-ai",
+    "crates/zetacap-mcp",
+    "crates/zetacap-ui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+zetacap-core = { path = "crates/zetacap-core" }
+zetacap-vfx = { path = "crates/zetacap-vfx" }
+zetacap-media = { path = "crates/zetacap-media" }
+zetacap-ai = { path = "crates/zetacap-ai" }
+zetacap-mcp = { path = "crates/zetacap-mcp" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+anyhow = "1"
+rayon = "1"
+image = "0.25"
+tempfile = "3"
+uuid = { version = "1", features = ["v4"] }
+regex = "1"
+dirs = "5"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+base64 = "0.22"
